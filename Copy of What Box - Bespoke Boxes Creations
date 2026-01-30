@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>What Box - Bespoke Boxes Creations</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Lato:wght@300;400&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --cream: #F5EFE6;
+            --warm-brown: #8B6F47;
+            --deep-brown: #5C4A32;
+            --gold: #D4AF37;
+            --soft-white: #FEFEFE;
+        }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            background: linear-gradient(135deg, var(--cream) 0%, #EDE4D3 100%);
+            color: var(--deep-brown);
+            overflow-x: hidden;
+        }
+
+        /* Animated background pattern */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                repeating-linear-gradient(45deg, transparent, transparent 35px, rgba(139, 111, 71, 0.03) 35px, rgba(139, 111, 71, 0.03) 70px);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        header {
+            position: relative;
+            text-align: center;
+            padding: 80px 20px 60px;
+            background: linear-gradient(180deg, rgba(255,255,255,0.5) 0%, transparent 100%);
+            animation: fadeInDown 1s ease-out;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            font-weight: 900;
+            color: var(--deep-brown);
+            letter-spacing: -2px;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(139, 111, 71, 0.1);
+            animation: slideInScale 1.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .tagline {
+            font-size: 1.2rem;
+            color: var(--warm-brown);
+            font-weight: 300;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-top: 15px;
+            animation: fadeIn 1.5s ease-out 0.3s backwards;
+        }
+
+        .divider {
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            margin: 30px auto;
+            animation: expandWidth 1s ease-out 0.5s backwards;
+        }
+
+        main {
+            position: relative;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .intro {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 60px;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--deep-brown);
+            animation: fadeIn 1.5s ease-out 0.6s backwards;
+        }
+
+        .boxes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+            margin-bottom: 80px;
+        }
+
+        .box-card {
+            background: var(--soft-white);
+            border-radius: 20px;
+            padding: 40px 30px;
+            box-shadow: 
+                0 10px 40px rgba(92, 74, 50, 0.1),
+                0 2px 8px rgba(92, 74, 50, 0.05);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            animation: fadeInUp 0.8s ease-out backwards;
+        }
+
+        .box-card:nth-child(1) { animation-delay: 0.7s; }
+        .box-card:nth-child(2) { animation-delay: 0.85s; }
+        .box-card:nth-child(3) { animation-delay: 1s; }
+        .box-card:nth-child(4) { animation-delay: 1.15s; }
+
+        .box-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--gold), var(--warm-brown));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s ease;
+        }
+
+        .box-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 
+                0 20px 60px rgba(92, 74, 50, 0.2),
+                0 5px 15px rgba(92, 74, 50, 0.1);
+        }
+
+        .box-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .box-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 25px;
+            background: linear-gradient(135deg, var(--warm-brown), var(--gold));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            transform: rotate(0deg);
+            transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .box-card:hover .box-icon {
+            transform: rotate(360deg);
+        }
+
+        .box-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--deep-brown);
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .box-description {
+            color: var(--warm-brown);
+            line-height: 1.6;
+            margin-bottom: 25px;
+            text-align: center;
+            font-size: 0.95rem;
+        }
+
+        .price {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 900;
+            color: var(--gold);
+            text-align: center;
+            margin-top: 20px;
+            letter-spacing: -1px;
+        }
+
+        .contact-section {
+            background: var(--soft-white);
+            border-radius: 30px;
+            padding: 60px 40px;
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+            box-shadow: 0 15px 50px rgba(92, 74, 50, 0.15);
+            position: relative;
+            overflow: hidden;
+            animation: fadeInUp 1s ease-out 1.3s backwards;
+        }
+
+        .contact-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.05) 0%, transparent 70%);
+            animation: rotate 20s linear infinite;
+        }
+
+        .contact-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: var(--deep-brown);
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .contact-text {
+            font-size: 1.1rem;
+            color: var(--warm-brown);
+            line-height: 1.8;
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .email-link {
+            display: inline-block;
+            font-size: 1.3rem;
+            color: var(--gold);
+            text-decoration: none;
+            padding: 15px 40px;
+            border: 2px solid var(--gold);
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            position: relative;
+            font-weight: 400;
+            letter-spacing: 1px;
+        }
+
+        .email-link:hover {
+            background: var(--gold);
+            color: var(--soft-white);
+            transform: scale(1.05);
+            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.3);
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--warm-brown);
+            font-size: 0.9rem;
+            margin-top: 60px;
+            animation: fadeIn 2s ease-out 1.5s backwards;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInScale {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes expandWidth {
+            from {
+                width: 0;
+            }
+            to {
+                width: 80px;
+            }
+        }
+
+        @keyframes rotate {
+            from {
+                transform: rotate(0deg);
+            }
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        @media (max-width: 768px) {
+            header {
+                padding: 60px 20px 40px;
+            }
+
+            .boxes-grid {
+                gap: 30px;
+            }
+
+            .contact-section {
+                padding: 40px 25px;
+            }
+
+            .contact-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>What Box</h1>
+        <p class="tagline">Bespoke Boxes Creations</p>
+        <div class="divider"></div>
+    </header>
+
+    <main>
+        <div class="intro">
+            Handcrafted with care and attention to detail, each of our bespoke boxes is designed to bring joy and elegance to your special moments. From storage to gifting, we create beautiful boxes tailored to your needs.
+        </div>
+
+        <div class="boxes-grid">
+            <div class="box-card">
+                <div class="box-icon">📦</div>
+                <h3 class="box-title">Small Treasures</h3>
+                <p class="box-description">Perfect for jewelry, keepsakes, and small gifts. Delicately crafted with beautiful finishes.</p>
+                <div class="price">£5</div>
+            </div>
+
+            <div class="box-card">
+                <div class="box-icon">🎁</div>
+                <h3 class="box-title">Medium Delights</h3>
+                <p class="box-description">Ideal for presents, mementos, and everyday organization. Stylish and versatile.</p>
+                <div class="price">£7</div>
+            </div>
+
+            <div class="box-card">
+                <div class="box-icon">✨</div>
+                <h3 class="box-title">Grand Collection</h3>
+                <p class="box-description">Premium boxes for special occasions. Exquisitely designed to make a lasting impression.</p>
+                <div class="price">£10</div>
+            </div>
+
+            <div class="box-card">
+                <div class="box-icon">💎</div>
+                <h3 class="box-title">Custom Creations</h3>
+                <p class="box-description">Personalized boxes made to your exact specifications. A truly unique piece for any purpose.</p>
+                <div class="price">£5 - £10</div>
+            </div>
+        </div>
+
+        <div class="contact-section">
+            <h2 class="contact-title">Get in Touch</h2>
+            <p class="contact-text">
+                Interested in ordering a bespoke box? Have questions about our creations? 
+                We'd love to hear from you and help bring your vision to life.
+            </p>
+            <a href="mailto:Josephduffield21@gmail.com" class="email-link">Josephduffield21@gmail.com</a>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 What Box - Bespoke Boxes Creations. Handcrafted with ❤️</p>
+    </footer>
+</body>
+</html>
